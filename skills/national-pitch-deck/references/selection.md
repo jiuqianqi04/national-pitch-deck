@@ -1,76 +1,44 @@
-# 构图参考与原始出处
+# 正反例检索与解读
 
-共 46 张入选，按页型查找。按出处链接查看最相关的两三张，对照主物、字形、留白和多图组织。自选没有排序。示例、模板与参赛稿的性质独立于是否入选。仅提供外部出处。无法访问时依据 visual.md 与用户授权素材试排。外部作品不在本仓库许可范围内。
+使用原票生成的 [匿名索引](preferences.json) 与 [逐套观察](decisions.json)。图像归属于原作者。本技能不分发第三方作品，也不把原图喂给生图服务。
 
-排除编号为 A1、B5、C6、D6、D8、E7、G6、G8。判断依据见 [构图说明](visual.md)。
+## 使用
 
-## 封面
+在技能根目录运行以下命令。输出中 learn 和 avoid 分开，调整 --seed 可重排同等条件下的候选。可用 --skip 跳过最近用过的编号，避免每个项目照同一个案例。
 
-| 预览 | 题材 | 观察点 | 出处 |
-|---|---|---|---|
-| A3 · 智慧农业 | 农业 | 逆光特写与行书 | [TOUCHPPT · 设计预览](https://www.touchppt.com/chuangrong/801.html) |
-| A5 · 非遗银饰 | 人文 | 深靛与银白题字 | [若优 · 设计预览](https://www.ruodesign.com/ppt2026081201.html) |
-| B1 · 卫星遥感 | 科技 | 蓝白题字与斜向动势 | [挑战杯 · 资料库第 1 页](https://github.com/KarlHeinrich-jpg/Business-Plan-and-PPT/blob/main/581002-%E9%81%A5%E6%99%BA%E8%BE%B9%E7%96%86%E2%80%94%E2%80%94%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0_%E6%84%9F%E8%A7%A3%E8%AF%91%E5%B9%B3%E5%8F%B0-%E9%A1%B9%E7%9B%AE%E4%BD%9C%E5%93%81-89b09fad%20%281%29.pdf) |
-| B2 · 矿井救援 | 科技 | 深色实景与金字 | [TOUCHPPT · 设计预览](https://www.touchppt.com/rongzi/748.html) |
-| B3 · 清洁能源 | 科技 | 光伏板卷成一页纸 | [TOUCHPPT · 设计预览](https://www.touchppt.com/chuangrong/824.html) |
-| B4 · 水产科技 | 农业 | 鱼形剪影与水下实景 | [TOUCHPPT · 设计预览](https://www.touchppt.com/chuangrong/838.html) |
-| C1 · 城市文旅 | 人文 | 中轴对称与飞白题字 | [挑战杯 · 资料库第 1 页](https://github.com/KarlHeinrich-jpg/Business-Plan-and-PPT/blob/main/%E6%8E%A2%E6%97%85%E4%B8%AD%E8%BD%B4ppt+%E8%AE%A1%E5%88%92%E4%B9%A6%E7%BB%88%E7%89%88.pdf) |
-| C2 · 乡村研学 | 农业 | 暖色照片与错行大字 | [挑战杯 · 资料库第 1 页](https://github.com/KarlHeinrich-jpg/Business-Plan-and-PPT/blob/main/%E8%BE%9B%E5%BA%84%E2%80%9C%E7%A0%94%E2%80%9D%E9%80%89%EF%BC%8C%E2%80%9C%E8%8E%93%E2%80%9D%E5%A5%BD%E7%AB%A5%E8%A1%8C%E2%80%94%E2%80%94AI%E8%B5%8B%E8%83%BD%E7%9A%84%E4%BA%B2%E5%AD%90%E7%A0%94%E5%AD%A6%E6%96%87%E6%97%85%E5%AF%BC%E8%A7%88%E5%B9%B3%E5%8F%B0%E6%A0%A1%E8%B5%9B.pdf) |
-| C3 · 陶瓷非遗 | 人文 | 朱红、金字与人物特写 | [若优 · 设计预览](https://www.ruodesign.com/ppt25032201.html) |
-| D3 · 智慧警务 | 科技 | 白金题字与发光盾牌 | [若优 · 设计预览](https://www.ruodesign.com/ppt112201.html) |
-| D4 · 虚拟仿真 | 科技 | 细宋体与冷光剪影 | [若优 · 设计预览](https://www.ruodesign.com/ppt25062401.html) |
-| E1 · 检测设备 | 科技 | 红黑粗体与棚拍大图 | [SlideMuse · 概念演示](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-portfolio.md) |
-| E3 · 智慧交通 | 科技 | 蓝橙重字与路口鸟瞰 | [SlideMuse · 概念演示](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-portfolio.md) |
-| F1 · 果园农业 | 农业 | 金字、果树与土壤特写 | [若优 · 设计预览](https://www.ruodesign.com/ppt26031702.html) |
-| F2 · 敦煌艺术 | 人文 | 米白留空与壁画局部 | [PPT Master · 设计示例](https://hugohe3.github.io/ppt-master-examples/examples/ppt169_dunhuang_mural_aesthetics_quick/svg_final/01_cover.svg) |
-| F5 · 社区服务 | 公益 | 生活大图与绿色粗体 | [SlideMuse · 概念演示](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-portfolio.md) |
-| F8 · 山水长卷 | 人文 | 满幅原画与底部题签 | [华叔设计 · 设计示例](https://github.com/alchaincyf/huashu-design) |
-| G1 · 低碳时代 | 科技 | 白金行书与芯片剖层 | [若优 · 设计预览](https://www.ruodesign.com/ppt26031601.html) |
-| G2 · 驾培智链 | 科技 | 中置题字与道路透视 | [若优 · 设计预览](https://www.ruodesign.com/ppt26031902.html) |
-| G3 · 城市交通 | 科技 | 航拍光轨与金属黑体 | [若优 · 设计预览](https://www.ruodesign.com/ppt2026062302.html) |
-| G4 · 智慧医疗 | 科技 | 蓝色切片与人像剪影 | [若优 · 设计预览](https://www.ruodesign.com/ppt26032502.html) |
-| G5 · 浪能发电 | 科技 | 浅色浪花与蓝色行书 | [若优 · 设计预览](https://www.ruodesign.com/ppt26031901.html) |
+~~~powershell
+python -B -X utf8 scripts/select_refs.py --topic 工程与装备 --goal 技术 --track 路演 --seed 26 --brief "夹爪接触后，如何验证压痕"
+python -B -X utf8 scripts/select_refs.py --topic 文化与设计 --goal 开场 --board "../output/对照.html"
+python -B -X utf8 scripts/select_refs.py --topic 公益与健康 --goal 人物 --skip P0359
+~~~
 
-## 技术
+- 题材可用 农业与生态、工程与装备、文化与设计、软件与数据、公益与健康、职业发展、课程与教学、综合项目。跨题材项目可各调用一次，只选真正适用的关系。
+- 赛道类型为 路演 或 教学，目标为 开场、技术、场景、数据、成果、人物、收尾。默认返回三个正例和最多两个反例。若没有同题材反例，crossTopicWarning 为真，跨题材只查共同风险。用途匹配、题材、来源和分散取样都不改变投票。
+- 本机图库可用 --library 或环境变量 NATIONAL_PITCH_LIBRARY 指定。也可在 references/local-library.txt 中写一行图库绝对路径，或使用工作副本旁的 _work/pitch-v2。文件顺序为 screen/编号/001.jpg 等三位页码和 ratings/pairs/编号.webp。编号不同时，用图库内的 learn/keymap.json 从索引编号映射到原目录名。配置和对读页只保存在本机。
+- 有本地图片时打开实图核对。离开本机后仍能读抽象关系与统计，不能声称看过未随包提供的图片。--board 只向新文件输出本地对读页面。--portable 强制忽略图库，适合分享无图对读页。
+- 指标 x、y 是主行候选中心，w、h 是包围框宽高，范围均为整页 0–1。hierarchy 是主行与次级文字框高度之比。sideX 是去掉文字区域后的细节横向重心，不能拿它自动放引线。middleBoxes 是中页检测文字区域数，coverage 为中页文字覆盖近似值。字段为空表示识别不足。
 
-| 预览 | 题材 | 观察点 | 出处 |
-|---|---|---|---|
-| B6 · 产品研发 | 科技 | 从实物向外展开 | [TOUCHPPT · 设计预览](https://www.touchppt.com/chuangrong/802.html) |
-| D1 · 雪山巡检 | 科技 | 三幅画面连成一个场景 | [SlideMuse · 设计示例](https://github.com/helloo1568/slidemuse/blob/main/showcase/preview/snowline-watch-03.webp) |
-| D2 · 飞行器 | 科技 | 黑底剖面与右侧短注 | [PPT Master · 设计示例](https://hugohe3.github.io/ppt-master-examples/examples/ppt169_evtol_low_altitude_2026_quick/svg_final/03_propulsion_architecture.svg) |
-| D5 · 核心部件 | 科技 | 同角度拆件与四格对照 | [PPT Master · 设计示例](https://hugohe3.github.io/ppt-master-examples/examples/ppt169_evtol_low_altitude_2026_quick/svg_final/04_core_subsystems.svg) |
-| E2 · 技术细节 | 科技 | 整机、引线与局部放大 | [SlideMuse · 概念演示](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-portfolio.md) |
-| E4 · 风险识别 | 科技 | 实景标注与纵向流程 | [SlideMuse · 概念演示](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-portfolio.md) |
-| E8 · 产业展示 | 科技 | 大标题与多层实景图解 | [Image to Editable · 设计示例](https://github.com/ningzimu/image-to-editable-ppt-skill/blob/main/assets/showcase-result-investment-platform.webp) |
-| F4 · 矿物颜料 | 人文 | 浅纸色与手绘步骤图 | [PPT Master · 设计示例](https://hugohe3.github.io/ppt-master-examples/examples/ppt169_dunhuang_mural_aesthetics_quick/svg_final/03_pigment_grinding_craft.svg) |
-| G7 · 智能驾驶 | 科技 | 车体与曲线标注 | [若优 · 设计预览](https://www.ruodesign.com/ppt26031902.html) |
+## 怎样读有分歧的组合
 
-## 场景
+--brief 只在本地按动作词匹配已对读的说明。matched 列出匹配的线索，不能当作模型置信度。前两个正例优先匹配同题材、同类赛道，最后一个位置允许跨领域借手法。adjacentExamples 标出跨题材的正例，跨题材反例看 crossTopicWarning。只有测量数据的条目不声称已完成人工讲解。题材来自初筛和目视复核，分类有误时跳过，禁止更改好坏。
 
-| 预览 | 题材 | 观察点 | 出处 |
-|---|---|---|---|
-| A2 · 人物叙事 | 公益 | 暖光人像与弧形胶片带 | [挑战杯 · 高校公开第 5 页](https://lnc.edu.cn/tw/cxjy/cxfw/content_27907) |
-| A4 · 稻田实景 | 农业 | 错落小图与局部放大 | [TOUCHPPT · 设计预览](https://www.touchppt.com/rongzi/808.html) |
-| A6 · 非遗工艺 | 人文 | 暖棕与连续镜头 | [TOUCHPPT · 设计预览](https://www.touchppt.com/chuangrong/810.html) |
-| C7 · 公益记录 | 公益 | 横向胶片与数字标题 | [挑战杯 · 高校公开第 8 页](https://lnc.edu.cn/tw/cxjy/cxfw/content_27907) |
-| C8 · 急救科普 | 公益 | 人物演示与步骤图带 | [挑战杯 · 高校公开第 10 页](https://lnc.edu.cn/tw/cxjy/cxfw/content_27906) |
-| D7 · 雪山痛点 | 科技 | 现场、监测、风险三联图 | [SlideMuse · 设计示例](https://github.com/helloo1568/slidemuse/blob/main/showcase/preview/snowline-watch-02.webp) |
-| F3 · 文物修复 | 人文 | 深红、铜金与三幅特写 | [SlideMuse · 设计示例](https://github.com/helloo1568/slidemuse/blob/main/showcase/preview/red-gold-competition-03.webp) |
-| F6 · 服务流程 | 公益 | 人物、操作界面与分镜 | [SlideMuse · 概念演示](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-portfolio.md) |
-| F7 · 文学教育 | 人文 | 书页质感与水彩插画 | [Image to Editable · 设计示例](https://github.com/ningzimu/image-to-editable-ppt-skill/blob/main/assets/showcase-result-night-wonder.webp) |
+|正例|反例|设计时要回答的问题|
+|---|---|---|
+|P0105、P0406|P0661|同是农业，观众能看到作物、动作和作用部位的关系吗？|
+|P0076、P0090|P0324、P0613|都有赛事题字。翻开内页，产品机制和证据能否迅速接上？|
+|P0160、P0161|P0645、P0320|有技术图纸时，能否从整机直接找到决定成败的局部？|
+|P0149、P0599|P0508|传统文化内容能否通过材料、动作或体验进入，避免只靠风景介绍？|
+|P0659、P0462|P0216|人物旁的材料能否说明一次具体行动？|
+|P0611、P0026|P0240|职规稿的道具和经历能否说明个人真正完成的工作？|
+|P0394、P0538|P0335、P0597|操作前后，观众能在同一块屏幕上发现决定性变化吗？|
+|P0628、P0241|P0281、P0173|进入内页时，能否跟着一份作业看到真正发生的学习动作？|
 
-## 产品
+表中好坏来自原票，问题由制作者提出。不要把问句解释为用户已亲口给出的原因。旧样图册不参与默认检索。旧图册的入选单页若属于本轮整套反例，以新一轮整套判断为准。
 
-| 预览 | 题材 | 观察点 | 出处 |
-|---|---|---|---|
-| B7 · 农业机械 | 农业 | 设备居中与透视光网 | [TOUCHPPT · 设计预览](https://www.touchppt.com/chuangrong/801.html) |
-| B8 · 无人机巢 | 科技 | 设备居中与六处标注 | [挑战杯 · 高校公开第 21 页](https://lnc.edu.cn/tw/cxjy/cxfw/content_22049) |
-| C4 · 植物染料 | 农业 | 样本细节与实拍对照 | [挑战杯 · 高校公开第 5 页](https://lnc.edu.cn/tw/cxjy/cxfw/content_27905) |
-| C5 · 文创产品 | 人文 | 插画角色与衍生品 | [挑战杯 · 资料库第 10 页](https://github.com/KarlHeinrich-jpg/Business-Plan-and-PPT/blob/main/%E8%BE%9B%E5%BA%84%E2%80%9C%E7%A0%94%E2%80%9D%E9%80%89%EF%BC%8C%E2%80%9C%E8%8E%93%E2%80%9D%E5%A5%BD%E7%AB%A5%E8%A1%8C%E2%80%94%E2%80%94AI%E8%B5%8B%E8%83%BD%E7%9A%84%E4%BA%B2%E5%AD%90%E7%A0%94%E5%AD%A6%E6%96%87%E6%97%85%E5%AF%BC%E8%A7%88%E5%B9%B3%E5%8F%B0%E6%A0%A1%E8%B5%9B.pdf) |
+## 成稿反查
 
-## 数据
+~~~powershell
+python -B -X utf8 scripts/select_refs.py --check "../output/01.png" "../output/03.png"
+~~~
 
-| 预览 | 题材 | 观察点 | 出处 |
-|---|---|---|---|
-| E5 · 评测对比 | 科技 | 重点行与设备同屏 | [SlideMuse · 概念演示](https://github.com/helloo1568/slidemuse/blob/main/docs/competition-portfolio.md) |
-| E6 · 测试结果 | 科技 | 单色高亮与实景条带 | [SlideMuse · 设计示例](https://github.com/helloo1568/slidemuse/blob/main/showcase/competition-portfolio/assets/junction/06.webp) |
+对比本次打标的封面和中间页。192 位灰度差分指纹，汉明距离越小越近。距离不超过 14 位触发人工复核并返回 2，这只是保守查重阈值。极简页、纯色底和通用表格可能误报，裁剪换色也可能漏报。命中反例时先停用该候选，核对机制后重构；命中正例时避免复刻。无命中不代表获得用户审美认可。

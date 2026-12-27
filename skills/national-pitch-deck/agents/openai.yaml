@@ -1,4 +1,4 @@
 interface:
-  display_name: "竞赛路演设计"
-  short_description: "按已选视觉偏好制作挑战杯、互联网+与国创赛的可编辑路演演示"
-  default_prompt: "用 $national-pitch-deck 根据我提供的项目材料和已选风格直接制作可编辑竞赛 PPT，附讲稿，重开并逐页检查。"
+  display_name: "中文竞赛路演设计"
+  short_description: "按真实好坏稿选取构图，试排三种讲法，制作和检查可编辑的中文竞赛演示"
+  default_prompt: "用 $national-pitch-deck 根据当前项目材料比较不同讲法，按我的中文正反例制作可编辑竞赛演示，附讲稿和 WPS 复核预览。"

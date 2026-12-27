@@ -137,4 +137,3 @@ def comparison(a,section,headline,picture,rows,*,theme='signal',focus='',source=
     foot(a,t,source,page)
     if notes:a.note(notes)
     return s
-

@@ -5,3 +5,14 @@ __pycache__/
 *.pdf
 .env*
 output/
+.ruff_cache/
+_work/
+**/local-library.txt
+**/keymap.json
+**/references/samples/
+**/ratings/
+**/screen/
+**/assets/
+*.html
+*.zip
+*.webp

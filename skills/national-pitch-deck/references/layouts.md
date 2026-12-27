@@ -1,56 +1,29 @@
-# WPS 版式与动效调用
+# WPS 构图工具
 
-先按 [封面与动画](cover-motion.md) 完成题字。这里的 scene 只用于章节或明确要求简洁文字的页面。脚本均在同一技能的 scripts 子目录，使用 Windows Python、pywin32、fontTools、Pillow，封装修订另需 lxml。只向本次项目写生成物。给 Python 启动参数加 -B，避免在技能目录写缓存。
+以下函数是构图手段，可按内容组合或另写。避免被函数数量决定内容。台面坐标为 960×540 磅，文字的 y 是中心，裁切框的 y 是顶边。正式稿要打开、重看、记录问题。
 
-## 内页从参考到函数
-
-在制作脚本起始处将实际技能目录下的 scripts 加入 sys.path。传入的文件来自本次项目。文件名替换为有授权的原图。以下片段可在已有 Stage 上组合，开稿、回读和导出见 [制作手册](production.md)。
-
-| 画面 | 对象与参数 |
-|---|---|
-| 右侧主图、左侧标题的章节引导 | scene(a, title, subtitle, picture, theme='night', focus=(.7,.5))。图的焦点和文字区冲突时换镜头或重排。 |
-| 三个连续动作或三类现场 | sequence 的 steps 每项是图片路径、焦点、动作标题、一句说明。contain=(3,) 表示第 3 张完整显示。照片可满裁，界面或证据用 contain。 |
-| 主图与两三项发现 | comparison 的 rows 是标题与说明的二元组。keep_whole=True 用于含有信息的界面或材料。正文溢出优先减句、改宽或分到下一页。 |
-| 自由定位与局部放大 | frame(a, 名称, 图片, (左,上,宽,高), focus=(.5,.5), fit=False)。焦点是原图内 0–1 比例；fit=True 不裁边。要框定精确局部，用 a.photo 的 crop=(左,上,右,下) 归一化源图边界。 |
-| 硬件、人物、配饰的标注 | callout(a, 名称, 起点, 转折点, 终点, theme=...) 的三点均是页面磅坐标。起点落在对象上，末端旁另放可编辑文字。避免亮字覆盖物体亮边。 |
-| 标题和页脚 | caption 在当前页放章节名和标题。focus 必须是标题中的原文。foot 放来源和页码。传入 THEMES 中的 Theme 对象。 |
+|需要|入口|注意|
+|---|---|---|
+|自由题名|art_direction.mark|按当前文字区决定字框与旋转；轮廓按字分组，换字需重生。|
+|主体裁切、落点|art_direction.camera 与 leader|坐标来自原图，视觉落点按渲染复核，不能凭图片中心猜。|
+|证据图保真|layouts.frame(..., fit=True)|需要全幅的凭据不用满裁。单独标出局部或高亮一行。|
+|双条件下的变化|art_direction.slope|各系列同量程，数值无重合。遇到相同起点合用一个标记，拆开终点标签，或重画点阵。|
+|等间隔读数|art_direction.follow|仅适用于等距有序输入，标出单位和范围。非等距需按时间位置计算横轴。|
+|工作簿数据|wps_evidence.four_pair_chart|只处理四类两个非负系列。工作簿和缓存重开核对。|
+|其他原生组件|layouts.caption、foot、scene、callout、sequence、comparison|有三步才用三联图。先确认焦点、图幅和讲述次序。透明蒙版避免遮挡证据。|
 
 ~~~python
-from layouts import THEMES, caption, foot, frame, callout, sequence, comparison
-from wps_motion import cues, transition
+from art_direction import camera, leader, mark
+from wps_stage import Stage
 
-def annotate(a, photo, label, note, source):
-    t = THEMES['steel']
-    s = a.slide(t.bg)
-    caption(a, t, '结构设计', '从整机看关键部件')
-    frame(a, '整机', photo, (40, 122, 560, 344), fit=True)
-    # 在渲染图中核实实际部件位置，再换成该部件的坐标。
-    callout(a, '部件引线', (448, 275), (570, 190), (642, 190), theme='steel')
-    a.text('部件名称', label, 655, 190, 266, 21, t.accent)
-    a.text('作用', note, 655, 231, 266, 16, t.secondary, False)
-    foot(a, t, source)
-    transition(s)
-    cues(s, [('fade', .15, .38, ['部件引线','部件名称']),
-             ('fade', .55, .4, ['作用'])])
-    return s
-
-def three_steps(a, steps, source):
-    s = sequence(a, '体验流程', '从观察到复核', steps, theme='night',
-                 contain=(3,), source=source)
-    transition(s)
-    cues(s, [('fade', .12+i*.39, .45,
-              [n+str(i+1) for n in ('步骤图','序号','步骤','说明')])
-             for i in range(3)])
+def concept(a, photo, name, target):
+    s = a.slide('123426')
+    image, project = camera(a, '原图', photo, (0,0,960,540), focus=(.69,.48))
+    mark(a, name, (36,112,416,120), accent=0, shadow='11271B')
+    # target 是在原图实测的归一化横、纵坐标。折点和终点需按本图调整。
+    leader(a, '工作点', project(*target), (540,345), (471,345),
+           color='FFEDBD', spot='FFAE32')
     return s
 ~~~
 
-## 如何按题材转换
-
-night 深蓝白金、steel 石墨青、signal 浅底蓝红、orchard 深绿暖黄、terra 暗红铜金、ink 纸色青绿、community 暖白松绿。主题仅提供底色、主字、辅字、关键色、强调色和字体。要让它们真正不同，必须换主体、光照和图文关系。例如果树与土壤做前景、背光绿叶形成远景，适合 orchard；人物配饰适合 ink 浅底放大，实拍工艺可在 terra 底上排连续特写。每个项目的辅助色从自己的素材中选。
-
-## 失败处理
-
-- 页面尺寸、裁切框、焦点、字宽不满足脚本约束时改参数，禁止通过拉伸、截断和整页截图规避。无法拿到原始图时可保留完整截图，在旁边放可编辑解读。
-- 仅有两步就用双图，只有一组数据就实画一组。不要为函数凑数。Stage.text 的纵坐标是中心，frame、shape 与 photo 的纵坐标是顶边。
-- WPS 不能启动时确认 KWPP 注册和交互桌面。若用户指定 WPS，说明无法完成的实测环节。若允许其他工具，保留原生文字和对象，在可用软件重开验收；不要声称已在 WPS 验证。
-
+三处最容易做错。其一，放大局部时，必须能从坐标回到同一证据。其二，表格的对比条件、分母和基线不能藏在被裁掉的行。其三，深色页的金色高光只用在最关键的一个关系上，别让每个子标题发亮。字体需要跨设备时优先可用的中文系统字体，替换后重新量宽。没有字体授权不要打包字体。

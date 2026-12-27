@@ -3,7 +3,7 @@ Use short_mark() on a blank Stage, or pass an unlettered 16:9 picture to cover()
 No default personal data, logos, academic affiliation or competition titles.
 """
 from pathlib import Path
-import os,math
+import os
 from fontTools.ttLib import TTFont
 from wps_stage import rgb,glow
 from wps_wordmark import letter_paths

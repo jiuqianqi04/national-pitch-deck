@@ -3,7 +3,6 @@ Requires fontTools. Use only for short decorative marks; body copy stays native 
 """
 from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
-from wps_stage import rgb,fill,stroke
 from wps_motion import gradient
 
 class PathPen(BasePen):
